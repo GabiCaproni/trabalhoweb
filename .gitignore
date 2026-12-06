@@ -1,9 +1,7 @@
-# Editor and OS files
-.vscode/
-.DS_Store
-Thumbs.db
-*.log
+target/
+/data/
+/json.txt
+/seed.json
 
-# Browser-data exports and local copies
-reading-tracker-backup*.json
-*.bak
+.idea/
+*.iml

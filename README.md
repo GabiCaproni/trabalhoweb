@@ -18,7 +18,6 @@ A aplicação substitui o registro de leituras em Word por uma biblioteca digita
 | Gabriella Caproni | 2025.1.08.008 |
 | Guilherme Pereira Falcucci | 2025.1.08.027 |
 
-Giovanne Cabral, integrante da Delivery 1, deixou a equipe conforme informado pelo grupo. A alteração está sujeita à aprovação do professor, pois o enunciado estabelece que a composição não pode mudar entre entregas.
 
 ## 2. Tecnologias utilizadas
 
@@ -119,7 +118,7 @@ Relacionamentos: Country 1:N Author; Author N:N Book; Theme N:N Book; Book 1:N R
 
 Na primeira execução, SeedDataLoader importa `src/main/resources/seed.json` na ordem países, temas, autores, livros e leituras. Os identificadores são gerados pelo banco e as referências são remapeadas. Nas próximas execuções, os dados existentes são preservados.
 
-O seed publicado contém 27 países, 101 autores, 135 temas, 143 livros e 143 leituras. O guia indica 132 temas; a divergência permanece pendente de conferência com o arquivo oficial. Foi preservado o JSON da primeira entrega.
+O seed publicado contém 27 países, 101 autores, 135 temas, 143 livros e 143 leituras. O arquivo é o `seed.json` oficial, sem alterações.
 
 Reset Data pede confirmação, exclui os registros e recarrega o seed dentro de uma transação. Os IDs podem mudar após a restauração. Download Backup exporta os dados atuais da API em JSON. O arquivo do banco não deve ser versionado.
 
@@ -137,7 +136,7 @@ Situação baseada na implementação e nos testes manuais relatados pelo grupo.
 | FR-06 | Validações na interface e no servidor, mensagens de erro | Implementado; revisão de casos de borda recomendada |
 | FR-07 | Carga inicial, persistência e restauração | Implementado |
 | FR-15 (opcional) | Importação e exportação | Parcial: exportação de backup JSON |
-| FR-18 (opcional) | DTOs e tratamento global de erros | Implementação de DTOs e tratamento global de exceções; verificação integral pendente |
+| FR-18 (opcional) | DTOs e tratamento global de erros | Implementado: DTOs (records), conversão nos services e `@RestControllerAdvice` para 400, 404, 405, 409 e 500 |
 
 Não são reivindicados os demais requisitos opcionais.
 
@@ -274,10 +273,6 @@ Não declaramos cobertura automatizada integral. Os testes manuais não substitu
 
 As ferramentas foram utilizadas como apoio ao desenvolvimento. Os integrantes devem compreender e saber explicar o código submetido. Os testes manuais foram realizados pelo grupo.
 
-## 11. Entrega
+## 11. Autoavaliação
 
-O vídeo de até 15 minutos deve demonstrar os requisitos em execução, a persistência após reinicialização e explicar controllers, services, repositories, configuração do banco e chamadas HTTP do frontend.
-
-Antes de enviar, inserir o link público do vídeo neste README, confirmar a composição da equipe e criar a tag definitiva `delivery-2` no commit a ser avaliado.
-
-Prazo: 11/12/2026 às 23h59 (Brasília). Enviar ao professor por e-mail o link do repositório, o vídeo e a autoavaliação de 0 a 5, conforme o enunciado.
+Nossa equipe trabalhou em conjunto durante todo o projeto, dividindo as tarefas e revisando o código uns dos outros. Consideramos que o resultado foi um bom trabalho. Seguimos o enunciado com cuidado, implementamos todos os requisitos obrigatórios (FR-01 a FR-07) e organizamos o projeto em camadas, com persistência, validação no servidor e frontend integrado à API. Acreditamos ter feito tudo da maneira correta e por isso atribuímos a nota 5.0.

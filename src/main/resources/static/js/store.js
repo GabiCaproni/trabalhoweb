@@ -59,13 +59,10 @@ async function request(path, method = "GET", body = null) {
 // INITIALIZATION
 // ========================================
 
+// Verifica se a API está acessível. O seed é carregado pelo servidor.
 export async function initializeStore() {
 
     await getCountries();
-
-    return {
-        loadedFromSeed: false
-    };
 }
 
 

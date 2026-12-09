@@ -5,6 +5,8 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import org.springframework.web.HttpRequestMethodNotSupportedException;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import java.util.List;
 import java.util.Map;
@@ -67,6 +69,28 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(409).body(Map.of(
             "status", 409,
             "message", "Data integrity conflict",
+            "errors", List.of()
+        ));
+    }
+
+    @ExceptionHandler(NoResourceFoundException.class)
+    public ResponseEntity<Map<String, Object>> handleNotFound(
+            NoResourceFoundException exception) {
+
+        return ResponseEntity.status(404).body(Map.of(
+            "status", 404,
+            "message", "Resource not found",
+            "errors", List.of()
+        ));
+    }
+
+    @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
+    public ResponseEntity<Map<String, Object>> handleMethodNotAllowed(
+            HttpRequestMethodNotSupportedException exception) {
+
+        return ResponseEntity.status(405).body(Map.of(
+            "status", 405,
+            "message", "Method not allowed",
             "errors", List.of()
         ));
     }

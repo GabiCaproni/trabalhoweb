@@ -92,13 +92,11 @@ async function start() {
     backupButton.disabled = true;
 
     try {
-        const result = await initializeStore();
+        // O seed é carregado pelo servidor (SeedDataLoader);
+        // aqui só verificamos se a API está acessível.
+        await initializeStore();
 
         await updateSummary();
-
-        if (result.loadedFromSeed) {
-            message.textContent = "Official seed data loaded on first use.";
-        }
 
         resetButton.disabled = false;
         backupButton.disabled = false;

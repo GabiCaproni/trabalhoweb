@@ -96,7 +96,9 @@ public class AuthorService {
             throw new ApiException(
                 409,
                 "Author is linked to " +
-                books.size() + " books: " + titles
+                books.size() +
+                (books.size() == 1 ? " book: " : " books: ") +
+                titles
             );
         }
 

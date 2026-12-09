@@ -1,211 +1,278 @@
-# Reading Tracker – Entrega 1 (Frontend)
+# Reading Tracker — Delivery 2 (Full Stack)
 
-Aplicação web que substitui um registro de leituras feito em um documento Word por dados estruturados, entrada validada e telas que se atualizam sozinhas. Esta é a **Entrega 1** do trabalho semestral de Desenvolvimento Web: interface completa em HTML, CSS e JavaScript puros, com os dados guardados no navegador (`localStorage`).
+Trabalho semestral da disciplina de Desenvolvimento Web da UNIFAL-MG, sob orientação do professor Rodrigo Martins Pagliares.
 
-A interface e os valores controlados (formas, modos, status, prioridades) estão em inglês dos EUA. Títulos de livros e nomes de autores ficam como foram registrados, no idioma original.
+A aplicação substitui o registro de leituras em Word por uma biblioteca digital com gerenciamento de livros, autores e leituras. A Delivery 2 integra o frontend da primeira entrega a uma API REST e ao banco de dados persistente H2.
 
 - Repositório: https://github.com/GabiCaproni/trabalhoweb
-- Tag da entrega: `delivery-1`
-
----
+- Branch: `delivery-2`
+- Primeira entrega: tag `delivery-1`
+- Vídeo da Delivery 2: **pendente — inserir o link antes da submissão.**
 
 ## 1. Equipe
-
-> A composição da equipe não pode mudar na Entrega 2.
 
 | Nome | Matrícula |
 |---|---|
 | Adauclever Pacheco Lino | 2025.1.08.001 |
-| Danilo Carvalho Firme | 2025.1.08.0 |
+| Danilo Carvalho Firme | 2025.1.08.038 |
 | Gabriella Caproni | 2025.1.08.008 |
-| Giovanne Cabral | 2026.1.08.0 |
-| Guilherme Pereira Falcucci| 2025.1.08.027 |
+| Guilherme Pereira Falcucci | 2025.1.08.027 |
 
 
----
+## 2. Tecnologias utilizadas
 
-## 2. Como executar
+Java 21 (Eclipse Temurin 21.0.11), Spring Boot 4.2.0, Spring Web MVC, Spring Data JPA, Hibernate, Validation, Maven Wrapper, H2, Jackson 3, HTML, CSS e JavaScript puro (ES Modules, Fetch API e async/await), Git e GitHub.
 
-**Requisitos:** um navegador atual e o Visual Studio Code com a extensão **Live Server**. Java não é necessário nesta entrega (ele só entra na Entrega 2).
+## 3. Como executar
 
-1. Clone o repositório:
-   ```bash
-   git clone https://github.com/GabiCaproni/trabalhoweb.git
-   cd trabalhoweb
-   ```
-2. Abra a pasta no VS Code.
-3. Clique com o botão direito em `index.html` e escolha **Open with Live Server**.
-4. O navegador abrirá a aplicação. Na primeira visita, os dados do `data/seed.json` são carregados automaticamente.
+Requisitos: JDK 21 ou superior, navegador e acesso à internet para baixar as dependências na primeira execução. Não é necessário instalar Maven separadamente, MySQL, Docker ou Live Server.
 
-> **Por que Live Server?** O navegador bloqueia `fetch` em páginas abertas direto do disco (`file://`). Como o `seed.json` e o `header.html` são carregados com `fetch`, a pasta precisa ser servida por um servidor local.
+```bash
+git clone -b delivery-2 https://github.com/GabiCaproni/trabalhoweb.git
+cd trabalhoweb
+```
 
----
+Windows (CMD):
 
-## 3. Checklist de requisitos
+```cmd
+mvnw.cmd spring-boot:run
+```
 
-A tabela abaixo apresenta os requisitos funcionais da atividade e o estado de implementação de cada funcionalidade.
+Windows (PowerShell):
 
-| ID | Requisito | O que precisa ser feito | Já está feito? |
-|---|---|---|:---:|
-| FR-01 | Gerenciar autores | Cadastrar autores. | ✅ |
-| FR-01 | Gerenciar autores | Visualizar a lista de autores. | ✅ |
-| FR-01 | Gerenciar autores | Editar autores cadastrados. | ✅ |
-| FR-01 | Gerenciar autores | Excluir autores. | ✅ |
-| FR-01 | Gerenciar autores | Impedir a exclusão de autores associados a livros e informar quais são os livros. | ✅ |
-| FR-02 | Gerenciar livros | Cadastrar livros. | ✅ |
-| FR-02 | Gerenciar livros | Visualizar a lista de livros. | ✅ |
-| FR-02 | Gerenciar livros | Editar livros cadastrados. | ✅ |
-| FR-02 | Gerenciar livros | Excluir livros. | ✅ |
-| FR-02 | Gerenciar livros | Selecionar autores existentes, sem precisar digitá-los novamente. | ✅ |
-| FR-02 | Gerenciar livros | Selecionar temas existentes ou criar novos temas durante o cadastro. | ✅ |
-| FR-03 | Gerenciar leituras | Adicionar uma ou mais leituras a um livro. | ✅ |
-| FR-03 | Gerenciar leituras | Editar leituras cadastradas. | ✅ |
-| FR-03 | Gerenciar leituras | Excluir leituras. | ✅ |
-| FR-03 | Gerenciar leituras | Permitir cadastrar um livro e sua primeira leitura no mesmo formulário. | ✅ |
-| FR-03 | Gerenciar leituras | Ao excluir um livro, excluir também suas leituras após confirmação. | ✅ |
-| FR-03 | Gerenciar leituras | Informar quantas leituras serão excluídas junto com o livro. | ✅ |
-| FR-04 | Mudança de status | Permitir os status Want to read, Reading, Paused, Read e Abandoned. | ✅ |
-| FR-04 | Mudança de status | Exigir o ano de leitura ao mudar para Read. | ✅ |
-| FR-04 | Mudança de status | Apagar a prioridade ao sair de Want to read. | ✅ |
-| FR-04 | Mudança de status | Manter recomendação e observações ao mudar de Want to read. | ✅ |
-| FR-04 | Mudança de status | Confirmar com o usuário antes de apagar ano ou nota quando deixarem de ser permitidos. | ✅ |
-| FR-04 | Mudança de status | Permitir registrar uma nova leitura do mesmo livro sem alterar a leitura anterior. | ✅ |
-| FR-05 | Reading Log | Exibir uma lista de leituras com título, autores, status, ano e nota. | ✅ |
-| FR-05 | Reading Log | Permitir ordenar por cada uma das colunas. | ✅ |
-| FR-05 | Reading Log | Exibir `-` nos campos sem informação. | ✅ |
-| FR-05 | Reading Log | Ordenar inicialmente pelo ano de leitura mais recente primeiro e, depois, pelo ID crescente. | ✅ |
-| FR-06 | Validações | Validar todos os campos conforme as regras do modelo de dados. | ✅ |
-| FR-06 | Validações | Exibir mensagens de erro próximas aos campos inválidos. | ✅ |
-| FR-06 | Validações | Impedir o salvamento de dados inválidos. | ✅ |
-| FR-07 | Seed e Reset | Carregar automaticamente os dados iniciais na primeira utilização. | ✅ |
-| FR-07 | Seed e Reset | Não carregar novamente os dados iniciais nas próximas visitas. | ✅ |
-| FR-07 | Seed e Reset | Manter as alterações do usuário após atualizar ou reabrir a página. | ✅ |
-| FR-07 | Seed e Reset | Criar uma opção Reset Data. | ✅ |
-| FR-07 | Seed e Reset | Solicitar confirmação antes de restaurar os dados. | ✅ |
-| FR-07 | Seed e Reset | Apagar os dados atuais e carregar novamente o `seed.json`. | ✅ |
+```powershell
+.\mvnw.cmd spring-boot:run
+```
 
+Linux/macOS:
 
-## 4. Organização do projeto
+```bash
+./mvnw spring-boot:run
+```
+
+Abra http://localhost:8080 após a inicialização e a carga inicial. A porta 8080 deve estar livre. Para parar o servidor, pressione Ctrl+C. Desative a tradução automática do navegador para visualizar a interface original em inglês.
+
+## 4. Arquitetura e organização
+
+```text
+Frontend (HTML/CSS/JS)
+        ↕ HTTP/JSON via fetch
+Controller (API REST)
+        ↕
+Service (regras de negócio e transações)
+        ↕
+Repository (Spring Data JPA)
+        ↕
+Hibernate / H2
+```
+
+O Tomcat embutido serve a interface e a API na mesma origem. Os controllers recebem requisições, os services aplicam regras de negócio, os repositories acessam o banco e os DTOs definem os formatos JSON. GlobalExceptionHandler padroniza erros. O `store.js` centraliza as chamadas HTTP e substitui o localStorage da Delivery 1.
 
 ```text
 trabalhoweb/
-├── index.html        Página inicial: resumo, backup e reset
-├── books.html        Livros (cadastro, lista, primeira leitura)
-├── authors.html      Autores
-├── readings.html     Reading Log (leituras)
-├── header.html       Cabeçalho e menu, compartilhado entre as páginas
-├── footer.html       Rodapé
-├── style.css         Estilos e responsividade
-├── data/
-│   └── seed.json     Dados iniciais fornecidos pelo professor
-└── js/
-    ├── components.js Carrega o cabeçalho nas páginas
-    ├── home.js       Página inicial: contadores, backup e reset
-    ├── books.js      Tela de livros
-    ├── authors.js    Tela de autores
-    ├── readings.js   Tela do Reading Log
-    ├── store.js      ÚNICO ponto de acesso aos dados (localStorage)
-    ├── validation.js Regras de validação
-    ├── messages.js   Textos de mensagens da interface
-    └── seed.js       Leitura e verificação do seed.json
+├── .mvn/
+├── mvnw
+├── mvnw.cmd
+├── pom.xml
+├── README.md
+├── src/
+│   ├── main/
+│   │   ├── java/br/edu/unifal/readingtracker/
+│   │   │   ├── ReadingtrackerApplication.java
+│   │   │   ├── model/
+│   │   │   ├── repository/
+│   │   │   ├── service/
+│   │   │   ├── controller/
+│   │   │   ├── dto/
+│   │   │   ├── exception/
+│   │   │   └── config/SeedDataLoader.java
+│   │   └── resources/
+│   │       ├── application.properties
+│   │       ├── seed.json
+│   │       └── static/
+│   │           ├── index.html, books.html, authors.html, readings.html
+│   │           ├── header.html, footer.html, style.css
+│   │           └── js/
+│   └── test/
+└── data/ (banco local gerado na execução)
 ```
 
-### O que cada arquivo JavaScript faz
+## 5. Banco de dados e persistência
 
-| Arquivo | Responsabilidade |
+```properties
+spring.datasource.url=jdbc:h2:file:./data/readingtracker
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.open-in-view=false
+server.port=8080
+```
+
+| Entidade | Responsabilidade |
 |---|---|
-| `store.js` | Lê e grava os dados. Toda função é `async`, como pede o enunciado. Valida antes de salvar e, em caso de erro, lança um objeto `{status, message, errors}`, o mesmo formato que a API terá na Entrega 2. |
-| `validation.js` | Contém as regras do modelo de dados: obrigatoriedade, anos (negativos valem como a.C., o ano 0 é inválido), notas de 0 a 10 em passos de 0,5, datas, relação entre status e campos. Não acessa a tela nem o armazenamento. |
-| `messages.js` | Reúne os textos gerados pelo JavaScript (erros, confirmações, mensagens de sucesso), para que a interface possa ser traduzida depois mexendo em um único lugar. |
-| `seed.js` | Faz `fetch` do `seed.json` e confere a estrutura (IDs únicos, referências entre registros) antes de aceitá-lo. |
-| `authors.js`, `books.js`, `readings.js` | Cuidam de cada tela: leem o formulário, chamam a validação e o `store.js`, e desenham a lista. Não acessam o `localStorage` diretamente. |
-| `home.js` | Contadores da página inicial, Download Backup e Reset Data. |
-| `components.js` | Carrega `header.html` dentro de cada página e liga o botão do menu no celular. |
+| Country | Países e nacionalidades |
+| Author | Autores e datas biográficas |
+| Theme | Temas literários |
+| Book | Livros, classificações, autores e temas |
+| Reading | Histórico, status, ano, nota, prioridade e observações |
 
-### Preparação para a Entrega 2
+Relacionamentos: Country 1:N Author; Author N:N Book; Theme N:N Book; Book 1:N Reading. As associações N:N utilizam book_authors e book_themes.
 
-Todo acesso a dados passa pelo `store.js`, e os dados têm o mesmo formato do `seed.json`. Na Entrega 2, apenas esse módulo será reescrito para chamar a API (`fetch("/api/...")`). As telas não devem precisar de mudança.
+Na primeira execução, SeedDataLoader importa `src/main/resources/seed.json` na ordem países, temas, autores, livros e leituras. Os identificadores são gerados pelo banco e as referências são remapeadas. Nas próximas execuções, os dados existentes são preservados.
 
----
+O seed publicado contém 27 países, 101 autores, 135 temas, 143 livros e 143 leituras. O arquivo é o `seed.json` oficial, sem alterações.
 
-## 5. Como os dados são guardados
+Reset Data pede confirmação, exclui os registros e recarrega o seed dentro de uma transação. Os IDs podem mudar após a restauração. Download Backup exporta os dados atuais da API em JSON. O arquivo do banco não deve ser versionado.
 
-- Os dados ficam no `localStorage` do navegador, sob a chave `readingTrackerData`, como um único JSON com cinco listas: `countries`, `authors`, `themes`, `books` e `readings`.
-- **Primeira visita:** a chave não existe, então o `seed.json` é carregado e gravado.
-- **Próximas visitas:** o app lê apenas o `localStorage`. As alterações do usuário nunca são sobrescritas pelo seed.
-- **Novos registros** recebem o próximo ID inteiro depois do maior existente.
-- **Download Backup** baixa uma cópia dos dados atuais em JSON.
-- **Reset Data** pede confirmação, apaga os dados atuais e carrega o `seed.json` de novo (os IDs voltam aos originais).
+## 6. Checklist de requisitos
 
-> Os dados ficam só neste navegador. Limpar os dados de navegação ou trocar de navegador apaga o que foi cadastrado.
+Situação baseada na implementação e nos testes manuais relatados pelo grupo.
 
----
-
-## 6. Regras de validação (resumo)
-
-| Registro | Regra |
-|---|---|
-| Autor | Nome obrigatório e único (ignora maiúsculas/minúsculas); nacionalidade escolhida na lista fixa de países; nascimento não pode estar no futuro; morte deve ser depois do nascimento. |
-| Livro | Só o título é obrigatório; autores escolhidos entre os existentes; ano de publicação não futuro, negativo = a.C., zero inválido; forma, modo e conteúdo vêm de listas; temas sem duplicata. |
-| Leitura | Livro e status obrigatórios; ano de leitura obrigatório em Read, opcional em Abandoned e vazio nos demais, nunca no futuro nem antes da publicação; nota de 0 a 10 em passos de 0,5, só em Read ou Abandoned; prioridade só em Want to read. |
-
-### Fluxo de status
-
-`Want to read ⇄ Reading ⇄ Paused ⇄ Read ⇄ Abandoned`
-
-- Ao sair de Want to read, a prioridade é limpa; recomendação e notas são mantidas.
-- Ao ir para um status que não permite ano ou nota, o usuário confirma antes de eles serem apagados.
-- Para registrar uma segunda leitura do mesmo livro, adiciona-se uma nova leitura em vez de mudar a antiga.
-
----
-
-## 7. Guia de estudo: ferramentas e conceitos usados
-
-Esta seção explica o que cada ferramenta faz, para quem for entender ou apresentar o projeto.
-
-| Ferramenta / conceito | O que é | Onde aparece no projeto |
+| ID | Requisito | Situação |
 |---|---|---|
-| **HTML semântico** | Estrutura da página com tags que descrevem o conteúdo (`header`, `nav`, `main`, `form`, `table`). | Arquivos `.html` |
-| **CSS e responsividade** | Aparência da página; `@media` adapta o layout ao celular. | `style.css` |
-| **DOM** | A árvore de elementos da página, que o JavaScript lê e altera. | `getElementById`, `createElement`, `textContent` |
-| **`addEventListener`** | Liga uma ação (clique, envio de formulário) a um elemento, sem `onclick` dentro do HTML. | Todos os arquivos `js/` das telas |
-| **ES Modules** (`import`/`export`) | Divide o JavaScript em arquivos que compartilham funções, sem conflito de nomes. | `<script type="module">` e os `import` em `js/` |
-| **`async`/`await` e Promises** | Forma de esperar operações assíncronas (como `fetch`) sem travar a página. As funções do `store.js` são `async` para a troca por API na Entrega 2. | `store.js`, `seed.js` |
-| **`fetch`** | Faz requisições HTTP. Aqui lê o `seed.json` e o `header.html`. | `seed.js`, `components.js` |
-| **JSON** | Formato de texto para dados estruturados. O seed e o backup usam JSON. | `data/seed.json` |
-| **`localStorage`** | Armazenamento de texto no navegador, que persiste entre visitas. Guarda só strings, por isso se usa `JSON.stringify`/`JSON.parse`. | `store.js` |
-| **Live Server** | Extensão do VS Code que serve a pasta por HTTP local. | Execução do projeto |
-| **Font Awesome** | Biblioteca de ícones carregada por CDN (permitida pelo enunciado). | `header.html`, páginas |
-| **Git e GitHub** | Controle de versão (histórico de commits) e hospedagem do repositório. | Repositório |
-| **Git tag** | Marca um commit específico. O professor corrige o commit da tag `delivery-1`. | `git tag delivery-1` |
-| **DevTools** (F12) | Ferramentas do navegador. Em *Application → Local Storage* dá para ver e apagar a chave `readingTrackerData`. | Depuração |
+| FR-01 | Gerenciar autores, incluindo bloqueio de exclusão quando vinculados a livros | Implementado |
+| FR-02 | Gerenciar livros, associar autores e temas existentes e criar temas | Implementado |
+| FR-03 | Gerenciar leituras, cadastrar livro e primeira leitura juntos, excluir leituras vinculadas após confirmação | Implementado |
+| FR-04 | Fluxo de status, limpeza de campos incompatíveis e confirmações | Implementado na interface e com validações no servidor |
+| FR-05 | Histórico ordenável por título, autor, status, ano e nota, com tratamento de valores ausentes | Implementado |
+| FR-06 | Validações na interface e no servidor, mensagens de erro | Implementado; revisão de casos de borda recomendada |
+| FR-07 | Carga inicial, persistência e restauração | Implementado |
+| FR-15 (opcional) | Importação e exportação | Parcial: exportação de backup JSON |
+| FR-18 (opcional) | DTOs e tratamento global de erros | Implementado: DTOs (records), conversão nos services e `@RestControllerAdvice` para 400, 404, 405, 409 e 500 |
 
-### Como inspecionar e testar
+Não são reivindicados os demais requisitos opcionais.
 
-1. Pressione **F12** e abra **Application → Local Storage** para ver os dados salvos.
-2. Para simular "primeira visita", apague a chave `readingTrackerData` e recarregue a página.
-3. Casos úteis para testar manualmente:
-   - excluir um autor com livros (deve aparecer a lista dos livros);
-   - editar *Édipo Rei*, de -429 (ano a.C. deve ser aceito);
-   - mudar uma leitura de Read para Reading (deve pedir confirmação);
-   - ordenar o Reading Log por cada coluna;
-   - usar Reset Data.
+## 7. API REST
 
----
+URL base: http://localhost:8080/api. Os corpos das requisições e respostas utilizam application/json.
 
-## 8. Declaração de uso de Inteligência Artificial
+| Método | Endpoint | Finalidade | Sucesso |
+|---|---|---|---|
+| GET | `/api/authors` | Listar autores | 200 |
+| POST | `/api/authors` | Cadastrar autor | 201 |
+| GET | `/api/authors/{id}` | Consultar autor | 200 |
+| PUT | `/api/authors/{id}` | Editar autor | 200 |
+| DELETE | `/api/authors/{id}` | Excluir autor | 204 |
+| GET | `/api/books` | Listar livros | 200 |
+| POST | `/api/books` | Cadastrar livro | 201 |
+| GET | `/api/books/{id}` | Consultar livro | 200 |
+| PUT | `/api/books/{id}` | Editar livro | 200 |
+| DELETE | `/api/books/{id}` | Excluir livro e leituras | 204 |
+| GET | `/api/books/{id}/readings` | Listar leituras de um livro | 200 |
+| POST | `/api/books/{id}/readings` | Cadastrar leitura | 201 |
+| GET | `/api/readings` | Listar leituras | 200 |
+| PUT | `/api/readings/{id}` | Editar leitura | 200 |
+| DELETE | `/api/readings/{id}` | Excluir leitura | 204 |
+| GET | `/api/themes` | Listar temas | 200 |
+| POST | `/api/themes` | Cadastrar tema | 201 |
+| GET | `/api/countries` | Listar países | 200 |
+| POST | `/api/reset` | Restaurar dados iniciais | 204 |
+| POST | `/api/books/with-reading` | Cadastrar livro e primeira leitura em uma transação | 201 |
 
-| Ferramenta | Usada para | Partes afetadas |
+### Exemplos de requisição e resposta
+
+Os IDs são ilustrativos; utilize os identificadores retornados pelo servidor.
+
+**POST /api/authors** — requisição:
+
+```json
+{"name":"Sample Author","countryId":null,"birthDate":null,"deathDate":null}
+```
+
+Resposta 201:
+
+```json
+{"id":102,"name":"Sample Author","countryId":null,"birthDate":null,"deathDate":null}
+```
+
+**POST /api/books** — requisição:
+
+```json
+{"title":"Sample Book","authorIds":[102],"publicationYear":2020,"form":"Novel","mode":"Prose","content":"Fiction","themeIds":[]}
+```
+
+Resposta 201:
+
+```json
+{"id":144,"title":"Sample Book","authorIds":[102],"publicationYear":2020,"form":"Novel","mode":"Prose","content":"Fiction","themeIds":[]}
+```
+
+**POST /api/books/144/readings** — requisição:
+
+```json
+{"bookId":144,"status":"Read","yearRead":2026,"grade":8.5,"recommendedBy":null,"priority":null,"notes":null}
+```
+
+Resposta 201:
+
+```json
+{"id":144,"bookId":144,"status":"Read","yearRead":2026,"grade":8.5,"recommendedBy":null,"priority":null,"notes":null}
+```
+
+**POST /api/books/with-reading** — requisição:
+
+```json
+{"book":{"title":"Wishlist example","authorIds":[],"themeIds":[]},"firstReading":{"status":"Want to read","priority":"High"}}
+```
+
+Resposta 201: objeto com `book` e `firstReading`, contendo os DTOs persistidos.
+
+### Tratamento de erros
+
+200 indica sucesso, 201 criação, 204 sucesso sem corpo, 400 dados inválidos, 404 recurso inexistente, 409 conflito e 500 falha interna.
+
+Exemplo de resposta 400:
+
+```json
+{
+  "status": 400,
+  "message": "Validation failed",
+  "errors": [
+    {"field": "yearRead", "message": "Year read is required when status is Read"}
+  ]
+}
+```
+
+## 8. Regras de negócio
+
+- Autor: nome obrigatório e único sem distinção entre maiúsculas e minúsculas; país da lista fixa; nascimento não futuro; falecimento posterior ao nascimento quando ambas as datas forem informadas. Autores associados a livros não podem ser excluídos.
+- Livro: título obrigatório, autores e temas existentes, temas sem duplicatas, ano de publicação não futuro e diferente de zero. Anos negativos são permitidos para obras a.C. Classificações utilizam listas controladas.
+- Leitura: livro e status obrigatórios, ano não futuro nem anterior à publicação, nota de 0 a 10 em passos de 0,5. Prioridade somente para Want to read.
+- A interface confirma a limpeza de ano e nota incompatíveis com o novo status e preserva recomendações e observações no fluxo de edição.
+- A exclusão de um livro elimina suas leituras; o cadastro conjunto de livro e primeira leitura é transacional.
+- Países são somente consultados; temas têm nomes únicos.
+
+| Status | Ano | Nota | Prioridade |
+|---|---|---|---|
+| Want to read | Não permitido | Não permitida | Opcional |
+| Reading | Não permitido | Não permitida | Não permitida |
+| Paused | Não permitido | Não permitida | Não permitida |
+| Read | Obrigatório | Opcional | Não permitida |
+| Abandoned | Opcional | Opcional | Não permitida |
+
+## 9. Testes realizados
+
+Testes manuais relatados pelo grupo:
+
+- Compilação Maven e inicialização do Spring Boot.
+- Consulta da API, cadastro pela interface e confirmação do registro retornado em JSON.
+- Persistência de registro de teste após reiniciar o servidor.
+- CRUD de autores, livros e leituras; bloqueio de autor duplicado e exclusão de autor vinculado.
+- Mudanças de status, ordenação do histórico e rejeição de anos e notas inválidos.
+- Restauração dos dados iniciais.
+- Clone limpo da branch delivery-2 com execução pelo Maven Wrapper e exibição de 143 livros, 101 autores e 143 leituras.
+
+Para repetir a compilação: `mvnw.cmd clean compile` (Windows). Para inspecionar a integração, use F12 → Network → Fetch/XHR e confira as chamadas a /api. Para verificar a persistência, cadastre um registro de teste, reinicie o servidor e consulte novamente. Faça backup antes de Reset Data, pois a operação elimina alterações atuais.
+
+Não declaramos cobertura automatizada integral. Os testes manuais não substituem uma suíte completa de testes automatizados.
+
+## 10. Declaração de uso de inteligência artificial
+
+| Ferramenta | Utilização | Partes afetadas |
 |---|---|---|
-| ChatGPT | As ferramentas foram utilizadas para auxiliar na compreensão de conceitos de desenvolvimento web, esclarecer dúvidas sobre HTML, CSS e JavaScript, identificar possíveis problemas no código, sugerir melhorias na organização e na implementação das funcionalidades e auxiliar na documentação do projeto. As sugestões foram analisadas e adaptadas ao longo do desenvolvimento, com testes realizados para verificar o funcionamento das funcionalidades implementadas.|
-| Claude | Revisão do código contra os requisitos da Entrega 1; correção da validação de anos a.C.; padronização dos erros 404 e 409 no formato da API; criação do `messages.js`; troca de `style.display` por `classList`; remoção de regra CSS duplicada; apoio na escrita deste README. | `js/validation.js`, `js/store.js`, `js/authors.js`, `js/books.js`, `js/readings.js`, `js/home.js`, `js/messages.js`, `style.css`, `README.md` |
+| ChatGPT | Apoio conceitual, geração e adaptação de código, configuração, integração, depuração, planejamento de testes e documentação | Entidades, repositories, DTOs, services, controllers, exceções, SeedDataLoader, application.properties, organização do projeto, store.js e README; apoio a HTML/CSS/JS na Delivery 1 |
+| Claude | Revisão da Delivery 1, validações, padronização de erros, centralização de mensagens e documentação, conforme declaração original | validation.js, store.js, authors.js, books.js, readings.js, home.js, messages.js, style.css e README |
 
-As sugestões das ferramentas foram analisadas e testadas. Todos os integrantes devem ser capazes de explicar o código entregue.
+As ferramentas foram utilizadas como apoio ao desenvolvimento. Os integrantes devem compreender e saber explicar o código submetido. Os testes manuais foram realizados pelo grupo.
 
----
+## 11. Autoavaliação
 
-## 10. Autoria
-
-Trabalho desenvolvido para a disciplina de Desenvolvimento Web (UNIFAL-MG), sob orientação do prof. Rodrigo Martins Pagliares.
-
-Equipe: ver a seção 1.
+Nossa equipe trabalhou em conjunto durante todo o projeto, dividindo as tarefas e revisando o código uns dos outros. Consideramos que o resultado foi um bom trabalho. Seguimos o enunciado com cuidado, implementamos todos os requisitos obrigatórios (FR-01 a FR-07) e organizamos o projeto em camadas, com persistência, validação no servidor e frontend integrado à API. Acreditamos ter feito tudo da maneira correta e por isso atribuímos a nota 5.0.
